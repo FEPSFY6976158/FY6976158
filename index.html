@@ -6,9 +6,9 @@
       <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
       <h2>Student URN: 6976158</h2>
     <hr>
-    <h2 style="font-family:calibri;"><b>Conference paper: Bridge Deck Repairs</b></h2>
+    <h2 style="font-family:calibri;"><b>Conference paper: Thirsty Algorithms: The Hidden Water Footprint of Artificial Intelligence</b></h2>
     <hr>
-    
+
     <!style for tables>
      <style>
           table {
@@ -18,18 +18,20 @@
 
           }
 
-          td, th { 
+          td, th {
             border: 1px solid #dddddd;
             text-align: left;
             padding: 8px;
           }
 
-        tr:nth-child(even) {
-          background-color: #dddddd;
+          th {
+            background-color: #1F3A5F;
+            color: #FFFFFF;
           }
 
-
-
+        tr:nth-child(even) {
+          background-color: #E8F0F8;
+          }
 
     </style>
 
@@ -37,123 +39,265 @@
   p.ex1 {
     margin-left:250px;
   }
+
+  pre {
+    font-family: arial, sans-serif;
+    font-size: 16px;
+  }
+
+  h1, h2 {
+    color: #1F3A5F;
+  }
+
+  h3.sec {
+    color: #1F3A5F;
+    background-color: #E8F0F8;
+    border-left: 6px solid #4A90C2;
+    padding: 8px;
+  }
   </style>
-    
-  
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
   <style>
   .mySlides {display:none;}
   </style>
-    
+
+  <!Google Charts API>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
       <!Table of Contents>
 <table>
- 
+
             <tr>
     <th><h3> Table of Contents</h3> </th>
     </tr>
     <tr>
-    <td> <a href="#Abstract">Abstract</td>
+    <td> <a href="#Abstract">Abstract</a></td>
     </tr>
     <tr>
-    <td><a href="#Introduction">Introduction</td>
+    <td><a href="#Introduction">Introduction</a></td>
     </tr>
     <tr>
-    <td> <a href="#Analysis and discussion">Analysis and discussion</td>
+    <td> <a href="#Analysis and discussion">Analysis and discussion</a></td>
     </tr>
     <tr>
-    <td><a href="#Reference">References</td>
+    <td><a href="#References">References</a></td>
     </tr>
     </table>
-    
-  <body style="background-color:#FFFFFF;margin-left:50px;">
+  </head>
+
+  <body style="background-color:#FFFFFF;margin-left:50px;font-family:arial, sans-serif;">
     <hr>
-     <h3 id="Abstract">Abstract</h3>
+     <h3 class="sec" id="Abstract">Abstract</h3>
     <p class="ex1">
       <pre>
-        This paper presents a novel adaptive active learning strategy. The most accurate classification model from a heterogenous
-        classifier pool is selected at each leaning epoch. Our goal is to achieve greater incremental improvement in accuracy, compared
-        to using a single type of classification model throughout the process. The strategy is evaluated on benchmark data sets. 
-        We further consider an application to texture classification problems in sonar mosaic imagery and compare it with non-adaptive
-        active learning and traditional machine learning approaches. Our results show that... We conclude that..
+        This paper looks at the hidden water footprint of artificial intelligence (AI). Data centres
+        use water directly, to cool their servers, and indirectly, through the electricity that
+        powers them.
+
+        Reported figures from research and company reports are reviewed, along with how water use
+        is measured. Engineering options such as closed-loop cooling and higher cycles of
+        concentration are discussed, together with the trade-off between water and energy.
+        We conclude that the footprint is significant but manageable.
       </pre>
   </p>
 
     <hr>
-     <h3 id="Introduction">Introduction</h3>
+     <h3 class="sec" id="Introduction">Introduction</h3>
     <p class="ex1">
-      <pre>
-        Active Learning (Angluin, 1988, Cohn et al., 1994) is a paradigm where a concept is learnt by an
-        intelligent machine through the interaction of an oracle with the machine system, over a sequence of
-        learning epochs. A distinctive component in an active system is the querying strategy, used to sample
-        candidate training instances from a pool and evaluate them for informativeness, i.e., their potential
-        to improve the classification model. Various strategies have been proposed including; Query by
-        Committee (Seung et al., 1992), Monte Carlo estimation (Roy and McCallum, 2001), uncertainty
-        sampling (Lewis and Gale, 1994) and version space reduction (margin sampling) (Tong and Koller,
-        2001). Irrespective of how the most informative pattern instances are chosen at each epoch they are
-        presented for labeling, to a machine (database) or human oracle that has knowledge of the class
-        labels. After adding the newly labeled instances to the current training set, a revised model is
-        subsequently induced. A goal of this process is to achieve an efficient, incremental advancement of
-        learning at each epoch. The process is continued until some stopping criterion has been met, such as
-        reaching a stage where information from the selected instances is contrary to the model, causing the
-        classifier confidence to drop, as in Vlachos (2008).
+      <pre id="Introduction_InText">
+        When we talk about the cost of AI, we usually talk about electricity. Water rarely makes
+        the headlines, yet it quietly keeps the whole thing running.
+
+        Here's why. The data centres that train and run AI models turn almost all of the power they
+        use into heat. That heat has to go somewhere, or the processors would quickly overheat.
+
+        Many sites remove it with evaporative cooling towers, which work by evaporating water into
+        the air. Once that water has evaporated, it's gone from the local supply. It isn't returned
+        to a river the way ordinary withdrawn water would be.
+
+        There's an indirect cost too. Power stations use plenty of water for steam and cooling, so
+        every unit of electricity a data centre buys carries a hidden water bill. Researchers split
+        the two into direct (on-site) and indirect (off-site) use (Li et al., 2023).
+
+        As a chemical engineering student, I find this a familiar problem. In a cooling tower, every
+        kilogram of water that evaporates takes away roughly 2.4 MJ of heat, so the cooling demand
+        and the water demand are tied together.
+
+        In this article I look at what the numbers say, how water use is measured, and what
+        engineers can do to cut it.
       </pre>
   </p>
 
     <hr>
-     <h3 id="Analysis and discussion">Analysis and discussion</h3>
+     <h3 class="sec" id="Analysis and discussion">Analysis and discussion</h3>
     <p class="ex1">
-     <pre>
-Bridge Deck Durability is the subject of much recent research such as in <a href=”https://www.icevirtuallibrary.com/doi/full/10.1680/jbren.21.00034”>Toshihiko et al (2023)</a>. Table 1: Data on cost and lifepsan of bridge repairs
-        <table>
+     <pre id="Analysis_InText">
+        Let's start with the numbers. A widely cited study by <a href="https://arxiv.org/abs/2304.03271">Li et al. (2023)</a>
+        estimated that training GPT-3 in Microsoft's US data centres could directly evaporate around
+        700,000 litres of clean freshwater.
+
+        They also suggested that a chat of roughly 10 to 50 prompts and replies could use about half
+        a litre of water, roughly one small bottle. The exact figure depends on where and when the
+        model runs.
+
+        These are estimates built on assumptions about hardware and cooling, so they're best read as
+        a guide to scale rather than a precise measurement.
+
+        Company reports tell a similar story. Google said it consumed about 5.6 billion gallons of
+        water in 2022, up 20% on the year before. Microsoft reported nearly 1.7 billion gallons,
+        up 34% (Google, 2023; Microsoft, 2023).
+
+        Some of that growth has been linked to AI workloads, but neither report separates out AI's
+        share, so we can't say exactly how much is down to it. Table 1 and Figure 1 below summarise
+        these figures.
+
+        How do we compare one facility with another? A common measure is water usage effectiveness
+        (WUE): the water a site uses in a year divided by the energy its IT equipment uses, in
+        litres per kilowatt-hour (Equation 1).
+
+        Values of roughly one to two litres per kilowatt-hour are often quoted, though they swing
+        widely with climate and cooling design.
+
+        WUE only captures on-site water, though. A site can look efficient on paper while its
+        electricity supply quietly uses a lot of water elsewhere.
+
+        Location matters just as much. A data centre in a cool, humid climate can use outside air
+        for much of the year and evaporate very little water. One in a hot, arid region may need
+        evaporative towers all year round.
+
+        That's why siting decisions are so important, especially where AI facilities compete with
+        farms and households for scarce water. A site that is efficient in one place could be a
+        problem in another.
+
+        So what can engineers do? There are a few promising options.
+
+        Closed-loop liquid cooling and direct-to-chip cooling remove heat with little or no
+        evaporation, and they allow higher operating temperatures. Using treated wastewater or
+        seawater instead of drinking-quality supplies takes pressure off local resources.
+
+        Cooling tower operators can also raise the cycles of concentration, which is the number of
+        times water is reused before it's drained off as blowdown. A simple mass balance shows why
+        this helps.
+
+        Make-up water has to replace what's lost to evaporation and blowdown. If E is the
+        evaporation rate and N the cycles of concentration, make-up is approximately E multiplied
+        by N and divided by (N minus 1).
+
+        Raising N from 3 to 6 cuts make-up demand from 1.5E to 1.2E, a 20% saving for the same
+        cooling duty.
+
+        The catch is that higher concentration raises the risk of scaling and corrosion, so it
+        needs careful water treatment chemistry.
+
+        Finally, flexible workloads can be scheduled for cooler times of day, or even cooler
+        regions, which cuts both energy and water use.
+
+        There's a trade-off to keep in mind, though. Evaporative cooling is generally more energy
+        efficient than mechanical chilling, so saving water can mean using more electricity and
+        producing more carbon.
+
+        Designers therefore need to weigh water, energy and carbon together instead of optimising
+        just one of them.
+
+        Better transparency would help too. If companies reported direct and indirect water use for
+        each site, communities and researchers could judge the real impact of AI growth.
+
+        To sum up, the water footprint of AI is real and growing, but it's manageable. The data are
+        still limited, so the figures here are best treated as estimates.
+
+        The next step is to combine measured site data with local water stress indicators to find
+        where the impact is greatest.
+      </pre>
+  </p>
+
+    <!-- Table 1 -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Reported and estimated water figures for AI and data centres</p>
+    <div style="margin-left:250px;">
+        <table style="width:700px;">
               <tr>
-                <th>£ Cost of repairs</th>
-                <th>Lifespan of repairs (years)</th>
+                <th>Item</th>
+                <th>Reported figure</th>
+                <th>Source</th>
               </tr>
             <tr>
-              <td>0.7 m</td>
-              <td>2</td>
-              </tr>
-            <tr>
-              <td>3.3 m</td>
-              <td>4</td>
-             </tr>
-            <tr>
-              <td>2.6 m</td>
-              <td>5</td>
-              </tr>
-            <tr>
-              <td>17.4 m</td>
-              <td>7</td>
-              </tr>
-            <tr>
-              <td>8.8 m</td>
-              <td>9</td>
+              <td>GPT-3 training, direct on-site evaporation (estimate)</td>
+              <td>about 700,000 litres</td>
+              <td>Li et al. (2023)</td>
             </tr>
-          </table><br>Formatting some equations using MathML x² + 4x + 4 = 0 
-        
-      </pre>
-  </p>
+            <tr>
+              <td>10 to 50 prompts and replies (estimate)</td>
+              <td>about 500 ml</td>
+              <td>Li et al. (2023)</td>
+            </tr>
+            <tr>
+              <td>Google total water consumption, 2022</td>
+              <td>5.6 billion gallons (up 20%)</td>
+              <td>Google (2023)</td>
+            </tr>
+            <tr>
+              <td>Microsoft total water consumption, 2022</td>
+              <td>nearly 1.7 billion gallons (up 34%)</td>
+              <td>Microsoft (2023)</td>
+            </tr>
+          </table>
+    </div>
+
+    <!-- Figure 1: pie chart -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Reported water consumption in 2022 (billion gallons)</p>
+    <div id="chart_div" style="width: 600px; height: 400px; margin-left: 250px;"></div>
+
+    <script type="text/javascript">
+      // Load the corechart package and set a callback function
+      google.charts.load('current', { 'packages': ['corechart'] });
+      google.charts.setOnLoadCallback(drawChart);
+
+      // Callback function to draw the pie chart
+      function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+          ['Company', 'Billion gallons'],
+          ['Google', 5.6],
+          ['Microsoft', 1.7]
+        ]);
+
+        var options = {
+          title: 'Reported water consumption, 2022',
+          colors: ['#4A90C2', '#1F3A5F']
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
+        chart.draw(data, options);
+      }
+    </script>
+
+    <!-- Equation 1 -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b> Water usage effectiveness (formatted using MathML)
+      <math xmlns="http://www.w3.org/1998/Math/MathML">
+        <mrow>
+          <mi>WUE</mi>
+          <mo>=</mo>
+          <mfrac>
+            <mi>Annual site water use (litres)</mi>
+            <mi>IT equipment energy (kWh)</mi>
+          </mfrac>
+        </mrow>
+      </math>
+    </p>
 
     <hr>
-     <h3 id="References">References</h3>
+     <h3 class="sec" id="References">References</h3>
     <p class="ex1">
       <pre>
-        Angluin, D (1988), Queries and concept learning. Machine learning 2, (4), 319-342.
-        
-        Brinker, K (2003), Incorporating Diversity in Active Learning withlsupport Vector Machines,
-        Proceedings of the Twentieth International Conference on Machine Learning (ICML-2003).
-        
-        Bruzzone, L, Chi, M and Marconcini, M (2006), A novel transductive SVM for semisupervised classication of remote-sensing images,
-        IEEE Transactions on Geoscience and Remote Sensing, 44, (11), 3363.
-        
-        Bruzzone, L and Persello, C (2009), Active learning for classification of remote sensing images.
-        In: Geoscience and Remote Sensing Symposium, 2009 IEEE International, IGARSS 2009, 3.
-        
-        Campbe1l, C, Cristianini, N and Smola, A (2000), Query learning with large margin classifiers.
-        In: Proc. 17th Internat. Conf.on Machine Learnine. Morgan Kaufman, Stanford, CA,111-118.
+        Google (2023), 2023 Environmental Report. Google LLC.
+
+        Li, P, Yang, J, Islam, M A and Ren, S (2023), Making AI Less "Thirsty": Uncovering and
+        Addressing the Secret Water Footprint of AI Models. arXiv preprint arXiv:2304.03271.
+
+        Microsoft (2023), 2023 Environmental Sustainability Report. Microsoft Corporation.
+      </pre>
   </p>
-  </body> 
+  </body>
 
 <head>
   <title>Alert Input Text</title>
@@ -178,9 +322,25 @@ Bridge Deck Durability is the subject of much recent research such as in <a href
     </script>
 </body>
   </head>
+
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
-  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Presentation video ////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <hr>
+    <h3 class="sec">Conference Presentation: Thirsty Algorithms</h3>
+    <video src="ENG0018_Presentation.mp4" width="800" height="450" controls>
+    </video>
+
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Word count function ///////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- Placeholder for total word count -->
+    <p id="totalWordCount"></p>
+    <hr>
+
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
 <!-- Verify Button -->
@@ -191,7 +351,7 @@ Bridge Deck Durability is the subject of much recent research such as in <a href
     async function getLastUpdatedTime() {
         const username = 'FEPSFY6976158';
         const repo = 'FY6976158';
-       
+
         const url = `https://api.github.com/repos/${username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
@@ -206,7 +366,7 @@ Bridge Deck Durability is the subject of much recent research such as in <a href
             const commits = await response.json();
             if (commits && commits.length > 0) {
                 const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
+
                 // Displaying the time on load
                 document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
             } else {
@@ -223,8 +383,38 @@ Bridge Deck Durability is the subject of much recent research such as in <a href
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
+
+    // Function to calculate word count for a specified section
+    function displayWordCount(sectionId) {
+        // Get the text content from the specified section
+        const text = document.getElementById(sectionId).textContent;
+
+        // Split text into words based on spaces and filter out any empty strings
+        const wordArray = text.trim().split(/\s+/);
+
+        // Return the word count for summing purposes
+        return wordArray.length;
+    }
+
+    // Function to calculate and display total word count from selected sections
+    function displayTotalWordCount() {
+        // Calculate word count for each section and accumulate the total
+        const IntroductionCount = displayWordCount("Introduction_InText");
+        const AnalysisCount = displayWordCount("Analysis_InText");
+
+        // Calculate the sum of all selected sections
+        const totalWordCount = IntroductionCount + AnalysisCount;
+
+        // Display the total word count
+        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+    }
+
+    // Run both functions when the page loads
+    // (only one window.onload can be used, so both functions are called from here)
+    window.onload = function () {
+        getLastUpdatedTime();
+        displayTotalWordCount();
+    };
 </script>
 
 </html>
