@@ -55,6 +55,11 @@
     border-left: 6px solid #4A90C2;
     padding: 8px;
   }
+
+  h4 {
+    color: #4A90C2;
+    margin-left: 250px;
+  }
   </style>
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,191 +93,245 @@
   </head>
 
   <body style="background-color:#FFFFFF;margin-left:50px;font-family:arial, sans-serif;">
+
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////////// Abstract //////////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
      <h3 class="sec" id="Abstract">Abstract</h3>
     <p class="ex1">
       <pre>
-        This paper looks at the hidden water footprint of artificial intelligence (AI). Data centres
-        use water directly, to cool their servers, and indirectly, through the electricity that
-        powers them.
+        This paper looks at the hidden water footprint of artificial intelligence (AI). It compares
+        published per-prompt water figures for different AI models, explains why the numbers differ,
+        and discusses why water use matters most in water-stressed places.
 
-        Reported figures from research and company reports are reviewed, along with how water use
-        is measured. Engineering options such as closed-loop cooling and higher cycles of
-        concentration are discussed, together with the trade-off between water and energy.
-        We conclude that the footprint is significant but manageable.
+        Engineering options such as closed-loop cooling and higher cycles of concentration are
+        reviewed, along with the trade-off between water and energy. We conclude that AI's water
+        use is small per prompt but rising fast, and is best managed locally.
       </pre>
   </p>
 
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- //////////////////////////////// Introduction ////////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
      <h3 class="sec" id="Introduction">Introduction</h3>
     <p class="ex1">
       <pre id="Introduction_InText">
-        When we talk about the cost of AI, we usually talk about electricity. Water rarely makes
-        the headlines, yet it quietly keeps the whole thing running.
+        Every time you ask an AI a question, a data centre somewhere gets a little bit hotter.
+        Keeping it cool takes water, and it adds up fast.
 
-        Here's why. The data centres that train and run AI models turn almost all of the power they
-        use into heat. That heat has to go somewhere, or the processors would quickly overheat.
+        Servers turn almost all of the power they use into heat. Many data centres remove that heat
+        with evaporative cooling towers, which evaporate water into the air. That water does not
+        return to the local supply.
 
-        Many sites remove it with evaporative cooling towers, which work by evaporating water into
-        the air. Once that water has evaporated, it's gone from the local supply. It isn't returned
-        to a river the way ordinary withdrawn water would be.
+        There's a hidden cost as well. Power stations also use water, so the electricity behind
+        every prompt carries its own water bill (Li et al., 2025).
 
-        There's an indirect cost too. Power stations use plenty of water for steam and cooling, so
-        every unit of electricity a data centre buys carries a hidden water bill. Researchers split
-        the two into direct (on-site) and indirect (off-site) use (Li et al., 2023).
+        Water gets far less attention than carbon, even though the two footprints are growing
+        together (Li et al., 2025).
 
-        As a chemical engineering student, I find this a familiar problem. In a cooling tower, every
-        kilogram of water that evaporates takes away roughly 2.4 MJ of heat, so the cooling demand
-        and the water demand are tied together.
-
-        In this article I look at what the numbers say, how water use is measured, and what
-        engineers can do to cut it.
+        This article compares how much water different AI models use, explains why it matters, and
+        looks at what engineers are doing about it.
       </pre>
   </p>
 
+    <!-- Image 1 -->
+    <div style="margin-left:250px;">
+      <img src="datacentre.jpg" alt="Rows of servers inside a data centre" width="500">
+    </div>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 1:</b> Servers in a data centre turn nearly all of their electricity into heat that must be removed.</p>
+
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ///////////////////////////// Analysis and discussion ////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
      <h3 class="sec" id="Analysis and discussion">Analysis and discussion</h3>
     <p class="ex1">
      <pre id="Analysis_InText">
-        Let's start with the numbers. A widely cited study by <a href="https://arxiv.org/abs/2304.03271">Li et al. (2023)</a>
-        estimated that training GPT-3 in Microsoft's US data centres could directly evaporate around
-        700,000 litres of clean freshwater.
+        HOW MUCH WATER DOES ONE PROMPT USE?
 
-        They also suggested that a chat of roughly 10 to 50 prompts and replies could use about half
-        a litre of water, roughly one small bottle. The exact figure depends on where and when the
-        model runs.
+        The honest answer is that it depends on who you ask and how they count. Figure 1 compares
+        four published estimates, and Table 1 shows what each one includes.
 
-        These are estimates built on assumptions about hardware and cooling, so they're best read as
-        a guide to scale rather than a precise measurement.
+        Google says a median Gemini text prompt uses just 0.26 mL, about five drops, while OpenAI
+        has quoted roughly 0.3 mL for an average ChatGPT prompt (Google, 2025).
 
-        Company reports tell a similar story. Google said it consumed about 5.6 billion gallons of
-        water in 2022, up 20% on the year before. Microsoft reported nearly 1.7 billion gallons,
-        up 34% (Google, 2023; Microsoft, 2023).
+        Mistral's lifecycle study found 45 mL for a 400-token response from Mistral Large 2
+        (Mistral AI, 2025). Earlier work on GPT-3 suggested 10 to 50 mL per response (Li et al.,
+        2025).
 
-        Some of that growth has been linked to AI workloads, but neither report separates out AI's
-        share, so we can't say exactly how much is down to it. Table 1 and Figure 1 below summarise
-        these figures.
+        Why such a big gap? The larger figures include water used to generate electricity, while
+        Google's figure counts only cooling at the data centre (TechRadar, 2026a). So these numbers
+        are not a fair like-for-like comparison.
 
-        How do we compare one facility with another? A common measure is water usage effectiveness
-        (WUE): the water a site uses in a year divided by the energy its IT equipment uses, in
-        litres per kilowatt-hour (Equation 1).
+        It also helps to remember that Google's figure is a median for text prompts. Heavier tasks,
+        such as video generation, are not included (Fast Company, 2025).
 
-        Values of roughly one to two litres per kilowatt-hour are often quoted, though they swing
-        widely with climate and cooling design.
+        Some estimates have also been revised. Shaolei Ren, an author of the GPT-3 study, now
+        suggests that an earlier GPT-4 estimate was too high, and that about 15 mL per prompt is
+        more realistic (TechRadar, 2026b).
 
-        WUE only captures on-site water, though. A site can look efficient on paper while its
-        electricity supply quietly uses a lot of water elsewhere.
+        IS IT GETTING WORSE?
 
-        Location matters just as much. A data centre in a cool, humid climate can use outside air
-        for much of the year and evaporate very little water. One in a hot, arid region may need
-        evaporative towers all year round.
+        One prompt is tiny. Billions of prompts are not.
 
-        That's why siting decisions are so important, especially where AI facilities compete with
-        farms and households for scarce water. A site that is efficient in one place could be a
-        problem in another.
+        Google's reported water consumption has risen every year since 2021, reaching 10.9 billion
+        gallons in 2025, up 34% in a year (Google, 2026). Figure 2 shows the trend.
 
-        So what can engineers do? There are a few promising options.
+        Efficiency is improving, but growth is faster. Google's data centres are becoming more
+        efficient, yet its AI infrastructure is expanding even faster (Axios, 2026).
 
-        Closed-loop liquid cooling and direct-to-chip cooling remove heat with little or no
-        evaporation, and they allow higher operating temperatures. Using treated wastewater or
-        seawater instead of drinking-quality supplies takes pressure off local resources.
+        Google reports replenishing about 78% of its 2025 freshwater consumption through water
+        projects (Google, 2026).
 
-        Cooling tower operators can also raise the cycles of concentration, which is the number of
-        times water is reused before it's drained off as blowdown. A simple mass balance shows why
-        this helps.
+        Looking ahead, one projection puts global AI water withdrawal at 4.2 to 6.6 billion cubic
+        metres in 2027, though only a fraction of that is evaporated (Li et al., 2025).
 
-        Make-up water has to replace what's lost to evaporation and blowdown. If E is the
-        evaporation rate and N the cycles of concentration, make-up is approximately E multiplied
-        by N and divided by (N minus 1).
+        Mistral's lifecycle study shows where the water goes: about 91% comes from training and
+        running the model, and about 5% from making hardware (Figure 3).
 
-        Raising N from 3 to 6 cuts make-up demand from 1.5E to 1.2E, a 20% saving for the same
-        cooling duty.
+        WHY IS IT A PROBLEM?
 
-        The catch is that higher concentration raises the risk of scaling and corrosion, so it
-        needs careful water treatment chemistry.
+        Water use is not bad in itself. The problem is where and when it happens.
 
-        Finally, flexible workloads can be scheduled for cooler times of day, or even cooler
-        regions, which cuts both energy and water use.
+        Around a quarter of data centres already sit in water-stressed areas (World Economic
+        Forum). Bloomberg reporting found that about two-thirds of the US data centres built since
+        2022 are in high-stress areas (IEEE Spectrum). Table 2 summarises the key figures.
 
-        There's a trade-off to keep in mind, though. Evaporative cooling is generally more energy
-        efficient than mechanical chilling, so saving water can mean using more electricity and
-        producing more carbon.
+        Timing matters too. On hot days, when households need water most, cooling demand peaks as
+        well, and daily use can spike six to ten times above average (University of California).
 
-        Designers therefore need to weigh water, energy and carbon together instead of optimising
-        just one of them.
+        Upgrading public water systems to cope with this demand could cost an estimated $10 billion
+        to $58 billion, depending on how fast data centres grow (University of California).
 
-        Better transparency would help too. If companies reported direct and indirect water use for
-        each site, communities and researchers could judge the real impact of AI growth.
+        To keep this in proportion, data centres are still small water users overall. Direct
+        consumption is projected to reach about 1.2 billion cubic metres a year by 2030, roughly
+        0.1% of global consumption (World Economic Forum). The issue is local, not global.
 
-        To sum up, the water footprint of AI is real and growing, but it's manageable. The data are
-        still limited, so the figures here are best treated as estimates.
+        WHAT CAN BE DONE?
 
-        The next step is to combine measured site data with local water stress indicators to find
-        where the impact is greatest.
+        Engineers have several options, and none is perfect.
+
+        Closed-loop liquid cooling removes heat with little or no evaporation. Using treated
+        wastewater or seawater takes pressure off drinking supplies. Google says it only considers
+        water cooling where local resources are healthy, and uses air cooling elsewhere
+        (Google, 2026b).
+
+        Cooling tower operators can also raise the cycles of concentration, which is how many times
+        water is reused before it is drained away. Raising it from 3 to 6 cuts make-up water from
+        1.5 times to 1.2 times the evaporation rate, a 20% saving.
+
+        Flexible workloads can also be shifted to cooler times of day or cooler regions, which cuts
+        both energy and water use (Li et al., 2025).
+
+        There is a catch. Water-cooled data centres use about 10% less energy than air-cooled
+        ones, so cutting water can raise electricity use and carbon (IEEE Spectrum).
+
+        The best approach weighs water, energy and carbon together. Water usage effectiveness
+        (WUE, Equation 1) is a handy starting point, as long as indirect water is counted too.
+
+        CONCLUSION
+
+        So, is AI's water use a crisis? Not globally, but locally it can be. A single prompt uses
+        very little, yet the total is rising fast and the numbers depend heavily on how they are
+        counted.
+
+        Better reporting, smarter siting and cooler designs would all help. The next step is for
+        companies to publish site-by-site direct and indirect water data, so communities can judge
+        the real impact.
+
+        For a chemical engineer, this is a familiar trade-off between heat transfer, water and
+        energy, and it is one that good design can improve.
       </pre>
   </p>
 
+    <!-- ////////////////////////// Figures and tables ////////////////////////// -->
+    <h4>Figures and tables</h4>
+
+    <!-- Figure 1: pie chart of AI models -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Published water use per response for four AI models (mL). GPT-3 is shown at the midpoint (30 mL) of its 10-50 mL range. Methods differ, so treat with care.</p>
+    <div id="chart_div1" style="width: 700px; height: 400px; margin-left: 250px;"></div>
+
     <!-- Table 1 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Reported and estimated water figures for AI and data centres</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Water use per response and what each figure includes</p>
     <div style="margin-left:250px;">
         <table style="width:700px;">
               <tr>
-                <th>Item</th>
-                <th>Reported figure</th>
+                <th>AI model</th>
+                <th>Water per response</th>
+                <th>What is counted</th>
                 <th>Source</th>
               </tr>
             <tr>
-              <td>GPT-3 training, direct on-site evaporation (estimate)</td>
-              <td>about 700,000 litres</td>
-              <td>Li et al. (2023)</td>
+              <td>Gemini (median text prompt)</td>
+              <td>0.26 mL</td>
+              <td>Data-centre cooling only</td>
+              <td>Google (2025)</td>
             </tr>
             <tr>
-              <td>10 to 50 prompts and replies (estimate)</td>
-              <td>about 500 ml</td>
-              <td>Li et al. (2023)</td>
+              <td>ChatGPT (average prompt)</td>
+              <td>about 0.3 mL</td>
+              <td>Method not explained</td>
+              <td>OpenAI figure, quoted in Google (2025)</td>
             </tr>
             <tr>
-              <td>Google total water consumption, 2022</td>
-              <td>5.6 billion gallons (up 20%)</td>
-              <td>Google (2023)</td>
+              <td>Mistral Large 2 (400 tokens)</td>
+              <td>45 mL</td>
+              <td>Lifecycle, excluding user devices</td>
+              <td>Mistral AI (2025)</td>
             </tr>
             <tr>
-              <td>Microsoft total water consumption, 2022</td>
-              <td>nearly 1.7 billion gallons (up 34%)</td>
-              <td>Microsoft (2023)</td>
+              <td>GPT-3 (estimate)</td>
+              <td>10 to 50 mL</td>
+              <td>Cooling plus electricity</td>
+              <td>Li et al. (2025)</td>
             </tr>
           </table>
     </div>
 
-    <!-- Figure 1: pie chart -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Reported water consumption in 2022 (billion gallons)</p>
-    <div id="chart_div" style="width: 600px; height: 400px; margin-left: 250px;"></div>
+    <!-- Figure 2: column chart -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 2:</b> Google's reported water consumption, 2021 to 2025 (billion gallons)</p>
+    <div id="chart_div2" style="width: 700px; height: 400px; margin-left: 250px;"></div>
 
-    <script type="text/javascript">
-      // Load the corechart package and set a callback function
-      google.charts.load('current', { 'packages': ['corechart'] });
-      google.charts.setOnLoadCallback(drawChart);
+    <!-- Figure 3: pie chart of Mistral lifecycle -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 3:</b> Where the water goes over the lifecycle of Mistral Large 2 (% of total water consumed)</p>
+    <div id="chart_div3" style="width: 700px; height: 400px; margin-left: 250px;"></div>
 
-      // Callback function to draw the pie chart
-      function drawChart() {
-        var data = google.visualization.arrayToDataTable([
-          ['Company', 'Billion gallons'],
-          ['Google', 5.6],
-          ['Microsoft', 1.7]
-        ]);
+    <!-- Table 2 -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 2:</b> Key figures on why AI water use matters</p>
+    <div style="margin-left:250px;">
+        <table style="width:700px;">
+              <tr>
+                <th>Fact</th>
+                <th>Figure</th>
+                <th>Source</th>
+              </tr>
+            <tr>
+              <td>Data centres in water-stressed areas</td>
+              <td>about 1 in 4</td>
+              <td>World Economic Forum</td>
+            </tr>
+            <tr>
+              <td>US data centres built since 2022 in high-stress areas</td>
+              <td>about two-thirds</td>
+              <td>IEEE Spectrum (citing Bloomberg)</td>
+            </tr>
+            <tr>
+              <td>Peak daily cooling water demand compared with average</td>
+              <td>six to ten times higher</td>
+              <td>University of California</td>
+            </tr>
+            <tr>
+              <td>Projected global AI water withdrawal, 2027</td>
+              <td>4.2 to 6.6 billion m&sup3;</td>
+              <td>Li et al. (2025)</td>
+            </tr>
+          </table>
+    </div>
 
-        var options = {
-          title: 'Reported water consumption, 2022',
-          colors: ['#4A90C2', '#1F3A5F']
-        };
-
-        var chart = new google.visualization.PieChart(document.getElementById('chart_div'));
-        chart.draw(data, options);
-      }
-    </script>
-
-    <!-- Equation 1 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b> Water usage effectiveness (formatted using MathML)
+    <!-- Equation 1 (MathML) -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b> Water usage effectiveness
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mi>WUE</mi>
@@ -285,19 +344,145 @@
       </math>
     </p>
 
+    <!-- Image 2 -->
+    <div style="margin-left:250px;">
+      <img src="coolingtower.jpg" alt="Evaporative cooling towers releasing water vapour" width="500">
+    </div>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 2:</b> Evaporative cooling towers reject heat by evaporating water.</p>
+
+    <!-- ////////////////////////////// Charts script ////////////////////////////// -->
+    <script type="text/javascript">
+      // Load the corechart package and set a callback function
+      google.charts.load('current', { 'packages': ['corechart'] });
+      google.charts.setOnLoadCallback(drawCharts);
+
+      // Callback function to draw all three charts
+      function drawCharts() {
+        drawPie1();
+        drawColumn();
+        drawPie2();
+      }
+
+      // Figure 1: pie chart of water per response for different AI models
+      function drawPie1() {
+        var data = google.visualization.arrayToDataTable([
+          ['AI model', 'Water per response (mL)'],
+          ['Gemini (Google)', 0.26],
+          ['ChatGPT (OpenAI)', 0.3],
+          ['Mistral Large 2', 45],
+          ['GPT-3 (midpoint of 10-50 mL)', 30]
+        ]);
+
+        var options = {
+          title: 'Water per response (mL)',
+          colors: ['#4A90C2', '#1F3A5F', '#F28E2B', '#59A14F'],
+          sliceVisibilityThreshold: 0
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('chart_div1'));
+        chart.draw(data, options);
+      }
+
+      // Figure 2: column chart of Google water consumption
+      function drawColumn() {
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Year');
+        data.addColumn('number', 'Water consumed (billion gallons)');
+
+        data.addRows([
+          ['2021', 4.3],
+          ['2022', 5.6],
+          ['2023', 6.1],
+          ['2024', 8.1],
+          ['2025', 10.9]
+        ]);
+
+        var options = {
+          title: 'Google reported water consumption',
+          hAxis: { title: 'Year' },
+          vAxis: { title: 'Water consumed (billion gallons)' },
+          colors: ['#4A90C2'],
+          legend: 'none'
+        };
+
+        var chart = new google.visualization.ColumnChart(document.getElementById('chart_div2'));
+        chart.draw(data, options);
+      }
+
+      // Figure 3: pie chart of Mistral Large 2 lifecycle water
+      function drawPie2() {
+        var data = google.visualization.arrayToDataTable([
+          ['Stage', 'Share of water (%)'],
+          ['Training and running the model', 91],
+          ['Making hardware', 5],
+          ['End-user devices', 2],
+          ['Other stages (each under 1%)', 2]
+        ]);
+
+        var options = {
+          title: 'Mistral Large 2: share of lifecycle water use',
+          colors: ['#1F3A5F', '#4A90C2', '#F28E2B', '#59A14F']
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('chart_div3'));
+        chart.draw(data, options);
+      }
+    </script>
+
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+    <!-- ////////////////////////////////// References ////////////////////////////////// -->
+    <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
      <h3 class="sec" id="References">References</h3>
     <p class="ex1">
       <pre>
-        Google (2023), 2023 Environmental Report. Google LLC.
+        Axios (2026), Google's AI boom sends emissions, power use soaring.
+        <a href="https://axios.com/2026/06/30/google-ai-boom-emissions-power-use">https://axios.com/2026/06/30/google-ai-boom-emissions-power-use</a>
 
-        Li, P, Yang, J, Islam, M A and Ren, S (2023), Making AI Less "Thirsty": Uncovering and
-        Addressing the Secret Water Footprint of AI Models. arXiv preprint arXiv:2304.03271.
+        Fast Company (2025), Google did the math on AI's energy footprint.
+        <a href="https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint">https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint</a>
 
-        Microsoft (2023), 2023 Environmental Sustainability Report. Microsoft Corporation.
+        Google (2025), Measuring the environmental impact of delivering AI at Google Scale. arXiv:2508.15734.
+        <a href="https://arxiv.org/abs/2508.15734">https://arxiv.org/abs/2508.15734</a>
+
+        Google (2026), 2026 Environmental Report.
+        <a href="https://sustainability.google/google-2026-environmental-report/">https://sustainability.google/google-2026-environmental-report/</a>
+
+        Google (2026b), Google's water stewardship commitments for local communities.
+        <a href="https://blog.google/company-news/outreach-and-initiatives/sustainability/new-water-stewardship-commitments/">https://blog.google/company-news/outreach-and-initiatives/sustainability/new-water-stewardship-commitments/</a>
+
+        IEEE Spectrum, How much water does AI use?
+        <a href="https://spectrum.ieee.org/ai-water-usage-2673937827">https://spectrum.ieee.org/ai-water-usage-2673937827</a>
+
+        Li, P, Yang, J, Islam, M A and Ren, S (2025), Making AI Less "Thirsty": Uncovering and
+        Addressing the Secret Water Footprint of AI Models. Communications of the ACM.
+        <a href="https://arxiv.org/abs/2304.03271">https://arxiv.org/abs/2304.03271</a>
+
+        Mistral AI (2025), Our contribution to a global environmental standard for AI.
+        <a href="https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/">https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/</a>
+
+        TechRadar (2026a), Today I learned a single Google Gemini query uses about five drops of
+        water, but that's not the whole truth.
+        <a href="https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth">https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth</a>
+
+        TechRadar (2026b), Data centers, water myths, and what the numbers really say.
+        <a href="https://www.techradar.com/pro/data-centers-water-myths-and-what-the-numbers-really-say">https://www.techradar.com/pro/data-centers-water-myths-and-what-the-numbers-really-say</a>
+
+        University of California, Data center water spikes could cost billions.
+        <a href="https://www.universityofcalifornia.edu/index%2Ephp/news/data-center-water-spikes-could-cost-billions">https://www.universityofcalifornia.edu/index%2Ephp/news/data-center-water-spikes-could-cost-billions</a>
+
+        World Economic Forum, A quarter of all data centres are now in water-stressed areas.
+        <a href="https://www.weforum.org/stories/climate-action-and-waste-reduction/research-data-centres-water-scarcity-understanding-risk">https://www.weforum.org/stories/climate-action-and-waste-reduction/research-data-centres-water-scarcity-understanding-risk</a>
+
+        Data for Figure 2 (Google water consumption, 2021 to 2024):
+        TechTarget, How to manage data center water usage sustainably (2021 figure).
+        <a href="https://www.techtarget.com/searchDataCenter/tip/How-to-manage-data-center-water-usage-sustainably">https://www.techtarget.com/searchDataCenter/tip/How-to-manage-data-center-water-usage-sustainably</a>
+        Yahoo News, Google is using a flabbergasting amount of water on AI (2022 figure).
+        <a href="https://news.yahoo.com/google-using-flabbergasting-amount-water-173612366.html">https://news.yahoo.com/google-using-flabbergasting-amount-water-173612366.html</a>
+        WHYY, Delaware data center proposal continues to face public opposition (2023 and 2024 figures).
+        <a href="https://whyy.org/articles/delaware-city-data-center">https://whyy.org/articles/delaware-city-data-center</a>
       </pre>
   </p>
-  </body>
 
 <head>
   <title>Alert Input Text</title>
@@ -334,13 +519,48 @@
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- ////////////////////////////// Word count function ///////////////////////////// -->
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- Placeholder for total word count -->
-    <p id="totalWordCount"></p>
-    <hr>
+
+<!-- Placeholder for total word count -->
+<p id="totalWordCount"></p>
+
+<hr>
+
+<script>
+  // Function to calculate and display word count for a specified section
+  function displayWordCount(sectionId, outputId) {
+    // Get the text content from the specified section
+    const text = document.getElementById(sectionId).textContent;
+
+    // Split text into words based on spaces and filter out any empty strings
+    const wordArray = text.trim().split(/\s+/);
+
+    // Count the words
+    const wordCount = wordArray.length;
+
+    // Return the word count for summing purposes
+    return wordCount;
+  }
+
+  // Function to calculate and display total word count from selected sections
+  function displayTotalWordCount() {
+    // Calculate word count for each section and accumulate the total
+    const IntroductionCount = displayWordCount("Introduction_InText");
+    const AnalysisCount = displayWordCount("Analysis_InText");
+
+    // Calculate the sum of all selected sections
+    const totalWordCount = IntroductionCount + AnalysisCount;
+
+    // Display the total word count
+    document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
+  }
+
+  // Run the function for specific sections and display total count when the page loads
+  window.onload = displayTotalWordCount;
+</script>
 
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
-    <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
-    <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- ////////////////////////////// Adding last update ////////////////////////////// -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
 <!-- Verify Button -->
@@ -351,7 +571,7 @@
     async function getLastUpdatedTime() {
         const username = 'FEPSFY6976158';
         const repo = 'FY6976158';
-
+       
         const url = `https://api.github.com/repos/${username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
@@ -366,7 +586,7 @@
             const commits = await response.json();
             if (commits && commits.length > 0) {
                 const lastCommitDate = new Date(commits[0].commit.committer.date);
-
+               
                 // Displaying the time on load
                 document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
             } else {
@@ -383,34 +603,12 @@
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
+    // Initial load to display the time on page load
+    window.onload = getLastUpdatedTime;
+</script>
 
-    // Function to calculate word count for a specified section
-    function displayWordCount(sectionId) {
-        // Get the text content from the specified section
-        const text = document.getElementById(sectionId).textContent;
-
-        // Split text into words based on spaces and filter out any empty strings
-        const wordArray = text.trim().split(/\s+/);
-
-        // Return the word count for summing purposes
-        return wordArray.length;
-    }
-
-    // Function to calculate and display total word count from selected sections
-    function displayTotalWordCount() {
-        // Calculate word count for each section and accumulate the total
-        const IntroductionCount = displayWordCount("Introduction_InText");
-        const AnalysisCount = displayWordCount("Analysis_InText");
-
-        // Calculate the sum of all selected sections
-        const totalWordCount = IntroductionCount + AnalysisCount;
-
-        // Display the total word count
-        document.getElementById("totalWordCount").innerText = `Total word count: ${totalWordCount}`;
-    }
-
-    // Run both functions when the page loads
-    // (only one window.onload can be used, so both functions are called from here)
+<!-- Extra block (not part of your code): runs both functions on page load, because the two window.onload lines above overwrite each other. -->
+<script>
     window.onload = function () {
         getLastUpdatedTime();
         displayTotalWordCount();
