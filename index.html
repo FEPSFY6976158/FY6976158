@@ -113,7 +113,7 @@
      <h3 class="sec" id="Abstract">Abstract</h3>
     <p class="ex1">
       <pre>
-This paper looks at the hidden water footprint of artificial intelligence (AI). It compares published per-prompt water figures for different AI models, explains why AI needs water, and discusses the environmental impact in water-stressed places.
+This paper looks at the hidden water footprint of artificial intelligence (AI). It reviews per-prompt water estimates for popular AI tools, explains why AI needs water, and discusses the environmental impact in water-stressed places.
 
 It then looks at AI water use at scale and at what companies and ordinary users can do to reduce it. We conclude that AI's water use is small per prompt but large in total, and is best managed locally.
       </pre>
@@ -152,46 +152,71 @@ Water is also easy to overlook, because carbon gets most of the attention (Li et
     <p class="ex1" style="font-size:18px;color:#1F3A5F;"><b>Gemini's median prompt: about five drops of water.</b></p>
     <p class="ex1">
      <pre>
-It depends on who you ask and how they count. Google says a median Gemini text prompt uses 0.26 mL, and OpenAI has quoted roughly 0.3 mL for ChatGPT (Google, 2025).
+It depends on who you ask and how they count. Among these tools, only Google and OpenAI publish their own figures: 0.26 mL for a median Gemini prompt and roughly 0.3 mL for ChatGPT (Google, 2025). Google's figure counts only data-centre cooling.
 
-Mistral's lifecycle study found 45 mL for a 400-token response (Mistral AI, 2025), and early work on GPT-3 suggested 10 to 50 mL (Li et al., 2025). Figure 1 and Table 1 compare them.
+Microsoft and Anthropic have not published figures for Copilot or Claude, and I found none for Canva AI, Grammarly, Perplexity AI or GitHub Copilot (EcoEnergyCalc, 2026). Figure 1 therefore uses independent estimates, including electricity, for the four tools where one exists (AIWaterUse, 2026).
 
-The gap exists because the larger figures include water used to generate electricity, while Google counts only data-centre cooling (TechRadar, 2026). So they are not directly comparable.
+DeepSeek-R1 stands out at about 35 mL per prompt, several times more than the rest. Estimates vary between sources, so treat all of these as rough (Table 1).
       </pre>
   </p>
 
-    <!-- Figure 1: pie chart of AI models -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Water per response for four AI models (mL). GPT-3 is shown at its 30 mL midpoint.</p>
+    <!-- Figure 1: pie chart of AI tools -->
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Estimated water per prompt for four AI tools (mL), including electricity. The other five tools have no published figure.</p>
     <div id="chart_div1" style="width: 90%; height: 400px; margin-left: 0px; background-color: #FFFFFF; border: 1px solid #D6E4F0;"></div>
 
     <!-- Table 1 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> What each figure counts</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Water per prompt for nine AI tools. Estimates are for ChatGPT (standard), Gemini Flash, Claude Opus and DeepSeek-R1.</p>
     <div style="margin-left:0px;">
         <table class="w3-card" style="width:90%;">
               <tr>
-                <th>AI model</th>
-                <th>Water per response</th>
-                <th>What is counted</th>
+                <th>AI tool</th>
+                <th>Independent estimate</th>
+                <th>Company figure</th>
               </tr>
             <tr>
-              <td>Gemini (median text prompt)</td>
-              <td>0.26 mL</td>
-              <td>Data-centre cooling only</td>
+              <td>ChatGPT</td>
+              <td>about 10 mL</td>
+              <td>about 0.3 mL (OpenAI)</td>
             </tr>
             <tr>
-              <td>ChatGPT (average prompt)</td>
-              <td>about 0.3 mL</td>
-              <td>Method not explained</td>
+              <td>Google Gemini</td>
+              <td>about 1.5 mL</td>
+              <td>0.26 mL (Google)</td>
             </tr>
             <tr>
-              <td>Mistral Large 2 (400 tokens)</td>
-              <td>45 mL</td>
-              <td>Lifecycle, excluding user devices</td>
+              <td>Microsoft Copilot</td>
+              <td>None found</td>
+              <td>None published</td>
             </tr>
             <tr>
-              <td>GPT-3 (estimate)</td>
-              <td>10 to 50 mL</td>
-              <td>Cooling plus electricity</td>
+              <td>Claude</td>
+              <td>about 10 mL</td>
+              <td>None published</td>
+            </tr>
+            <tr>
+              <td>Canva AI</td>
+              <td>None found</td>
+              <td>None found</td>
+            </tr>
+            <tr>
+              <td>Grammarly</td>
+              <td>None found</td>
+              <td>None found</td>
+            </tr>
+            <tr>
+              <td>Perplexity AI</td>
+              <td>None found</td>
+              <td>None found</td>
+            </tr>
+            <tr>
+              <td>GitHub Copilot</td>
+              <td>None found</td>
+              <td>None found</td>
+            </tr>
+            <tr>
+              <td>DeepSeek</td>
+              <td>about 35 mL</td>
+              <td>None found</td>
             </tr>
           </table>
     </div>
@@ -371,20 +396,19 @@ Choosing companies that publish water data helps too.
         drawColumn();
       }
 
-      // Figure 1: pie chart of water per response for different AI models
+      // Figure 1: pie chart of estimated water per prompt for different AI tools
       function drawPie1() {
         var data = google.visualization.arrayToDataTable([
-          ['AI model', 'Water per response (mL)'],
-          ['Gemini (Google)', 0.26],
-          ['ChatGPT (OpenAI)', 0.3],
-          ['Mistral Large 2', 45],
-          ['GPT-3 (midpoint of 10-50 mL)', 30]
+          ['AI tool', 'Estimated water per prompt (mL)'],
+          ['ChatGPT', 10],
+          ['Google Gemini', 1.5],
+          ['Claude', 10],
+          ['DeepSeek', 35]
         ]);
 
         var options = {
-          title: 'Water per response (mL)',
-          colors: ['#4A90C2', '#1F3A5F', '#F28E2B', '#59A14F'],
-          sliceVisibilityThreshold: 0
+          title: 'Estimated water per prompt (mL)',
+          colors: ['#4A90C2', '#59A14F', '#F28E2B', '#1F3A5F']
         };
 
         var chart = new google.visualization.PieChart(document.getElementById('chart_div1'));
@@ -444,6 +468,12 @@ Choosing companies that publish water data helps too.
      <h3 class="sec" id="References">References</h3>
     <p class="ex1">
       <pre style="font-family:calibri, arial, sans-serif;font-weight:normal;font-size:16px;line-height:1.4;">
+AIWaterUse (2026), How much water does your AI use? (independent estimates for ChatGPT, Claude, Gemini and DeepSeek).
+<a href="https://aiwateruse.org/">https://aiwateruse.org/</a>
+
+EcoEnergyCalc (2026), How much water does AI use per prompt and per day? ChatGPT vs Gemini.
+<a href="https://ecoenergycalc.com/tools/ai-water-footprint-calculator.html">https://ecoenergycalc.com/tools/ai-water-footprint-calculator.html</a>
+
 Fast Company (2025), Google did the math on AI's energy footprint.
 <a href="https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint">https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint</a>
 
@@ -464,9 +494,6 @@ Li, P, Yang, J, Islam, M A and Ren, S (2025), Making AI Less "Thirsty": Uncoveri
 
 Mistral AI (2025), Our contribution to a global environmental standard for AI.
 <a href="https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/">https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/</a>
-
-TechRadar (2026), Today I learned a single Google Gemini query uses about five drops of water, but that's not the whole truth.
-<a href="https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth">https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth</a>
 
 The Register (2025), Mistral AI environmental report confirms AI is a hungry, thirsty beast.
 <a href="https://www.theregister.com/2025/07/24/mistral_environmental_report_ai_cost/">https://www.theregister.com/2025/07/24/mistral_environmental_report_ai_cost/</a>
