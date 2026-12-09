@@ -6,7 +6,7 @@
       <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
       <h2>Student URN: 6976158</h2>
     <hr>
-    <h2 style="font-family:calibri;background-color:#1F3A5F;color:#FFFFFF;padding:20px;margin-right:50px;"><b>Conference paper: Every Prompt Has a Price: Water Use in Artificial Intelligence</b></h2>
+    <h2 style="font-family:calibri;background-color:#FFFFFF;color:#000000;padding:20px;margin-right:50px;"><b>Conference paper: Every Prompt Has a Price: Water Use in Artificial Intelligence</b></h2>
     <hr>
 
     <!style for tables>
@@ -15,23 +15,24 @@
             font-family:calibri, arial, sans-serif;
             border-collapse: collapse;
             width: 30%;
-            background-color: #FFFFFF;
+            background-color: #000000;
+            color: #FFFFFF;
 
           }
 
           td, th {
-            border: 1px solid #dddddd;
+            border: 1px solid #555555;
             text-align: left;
             padding: 8px;
           }
 
           th {
-            background-color: #1F3A5F;
-            color: #FFFFFF;
+            background-color: #FFFFFF;
+            color: #000000;
           }
 
         tr:nth-child(even) {
-          background-color: #E8F0F8;
+          background-color: #1A1A1A;
           }
 
     </style>
@@ -53,23 +54,42 @@
   }
 
   h1, h2 {
-    color: #1F3A5F;
+    color: #FFFFFF;
   }
 
   h3.sec {
     color: #FFFFFF;
-    background-color: #1F3A5F;
-    border-left: 10px solid #4A90C2;
+    background-color: #000000;
+    border: 1px solid #FFFFFF;
+    border-left: 10px solid #FFFFFF;
     padding: 12px;
     margin-right: 50px;
   }
 
   h4 {
-    color: #1F3A5F;
-    border-bottom: 2px solid #4A90C2;
+    color: #FFFFFF;
+    border-bottom: 2px solid #FFFFFF;
     padding-bottom: 5px;
     margin-left: 0px;
     width: 90%;
+  }
+
+  hr {
+    border: 0;
+    border-top: 1px solid #FFFFFF;
+  }
+
+  a, a:visited {
+    color: #FFFFFF;
+    text-decoration: underline;
+  }
+
+  a:hover {
+    color: #BFBFBF;
+  }
+
+  img {
+    filter: grayscale(100%);
   }
   </style>
 
@@ -104,7 +124,7 @@
     </table>
   </head>
 
-  <body style="background-color:#F4F8FC;margin-left:50px;font-family:calibri, arial, sans-serif;">
+  <body style="background-color:#000000;color:#FFFFFF;margin-left:50px;font-family:calibri, arial, sans-serif;">
 
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- ////////////////////////////////// Abstract //////////////////////////////////// -->
@@ -136,9 +156,9 @@ Water is also easy to overlook, because carbon gets most of the attention (Li et
 
     <!-- Image 1 -->
     <div style="margin-left:0px;">
-      <img class="w3-card-4" src="datacentre.jpg" alt="Rows of servers inside a data centre" width="600">
+      <img style="border:1px solid #FFFFFF;" src="datacentre.jpg" alt="Rows of servers inside a data centre" width="600">
     </div>
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 1:</b> Servers in a data centre turn nearly all of their electricity into heat that must be removed.</p>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Image 1:</b> Servers in a data centre turn nearly all of their electricity into heat that must be removed.</p>
 
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- ///////////////////////////// Analysis and discussion ////////////////////////// -->
@@ -149,7 +169,7 @@ Water is also easy to overlook, because carbon gets most of the attention (Li et
 
     <!-- ////////////////////////// 1. How much water does one AI prompt use? ////////////////////////// -->
     <h4>How much water does one AI prompt use?</h4>
-    <p class="ex1" style="font-size:18px;color:#1F3A5F;"><b>Gemini's median prompt: about five drops of water.</b></p>
+    <p class="ex1" style="font-size:18px;color:#FFFFFF;"><b>Gemini's median prompt: about five drops of water.</b></p>
     <p class="ex1">
      <pre>
 It depends on who you ask and how they count. Among these tools, only Google and OpenAI publish their own figures: 0.26 mL for a median Gemini prompt and roughly 0.3 mL for ChatGPT (Google, 2025). Google's figure counts only data-centre cooling.
@@ -161,13 +181,13 @@ DeepSeek-R1 stands out at about 35 mL per prompt, several times more than the re
   </p>
 
     <!-- Figure 1: pie chart of AI tools -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Estimated water per prompt for four AI tools (mL), including electricity. The other five tools have no published figure.</p>
-    <div id="chart_div1" style="width: 90%; height: 400px; margin-left: 0px; background-color: #FFFFFF; border: 1px solid #D6E4F0;"></div>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Figure 1:</b> Estimated water per prompt for four AI tools (mL), including electricity. The other five tools have no published figure.</p>
+    <div id="chart_div1" style="width: 90%; height: 400px; margin-left: 0px; background-color: #000000; border: 1px solid #FFFFFF;"></div>
 
     <!-- Table 1 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Water per prompt for nine AI tools. Estimates are for ChatGPT (standard), Gemini Flash, Claude Opus and DeepSeek-R1.</p>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Table 1:</b> Water per prompt for nine AI tools. Estimates are for ChatGPT (standard), Gemini Flash, Claude Opus and DeepSeek-R1.</p>
     <div style="margin-left:0px;">
-        <table class="w3-card" style="width:90%;">
+        <table style="width:90%;">
               <tr>
                 <th>AI tool</th>
                 <th>Independent estimate</th>
@@ -231,9 +251,9 @@ Servers turn almost all of the power they use into heat, and that heat has to go
 
     <!-- Image 2 -->
     <div style="margin-left:0px;">
-      <img class="w3-card-4" src="coolingtower.jpg" alt="Evaporative cooling towers releasing water vapour" width="600">
+      <img style="border:1px solid #FFFFFF;" src="coolingtower.jpg" alt="Evaporative cooling towers releasing water vapour" width="600">
     </div>
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 2:</b> Evaporative cooling towers reject heat by evaporating water.</p>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Image 2:</b> Evaporative cooling towers reject heat by evaporating water.</p>
 
     <p class="ex1">
      <pre>
@@ -244,8 +264,8 @@ Figure 2 shows where one model's water goes (Mistral AI, 2025).
   </p>
 
     <!-- Figure 2: pie chart of Mistral lifecycle -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 2:</b> Where Mistral Large 2's lifecycle water goes (%)</p>
-    <div id="chart_div2" style="width: 90%; height: 400px; margin-left: 0px; background-color: #FFFFFF; border: 1px solid #D6E4F0;"></div>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Figure 2:</b> Where Mistral Large 2's lifecycle water goes (%)</p>
+    <div id="chart_div2" style="width: 90%; height: 400px; margin-left: 0px; background-color: #000000; border: 1px solid #FFFFFF;"></div>
 
     <!-- ////////////////////////// 3. The environmental impact ////////////////////////// -->
     <h4>The environmental impact</h4>
@@ -256,9 +276,9 @@ Water use is not bad in itself; the problem is where and when. Around a quarter 
   </p>
 
     <!-- Table 2 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 2:</b> Key figures on water stress</p>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Table 2:</b> Key figures on water stress</p>
     <div style="margin-left:0px;">
-        <table class="w3-card" style="width:90%;">
+        <table style="width:90%;">
               <tr>
                 <th>Fact</th>
                 <th>Figure</th>
@@ -292,7 +312,7 @@ Even so, direct data-centre use is projected at roughly 0.1% of global consumpti
 
     <!-- ////////////////////////// 4. How much water does AI use on a larger scale? ////////////////////////// -->
     <h4>How much water does AI use on a larger scale?</h4>
-    <p class="ex1" style="font-size:18px;color:#1F3A5F;"><b>Mistral Large 2 used about 281,000 cubic metres of water over its first 18 months (Mistral AI, 2025).</b></p>
+    <p class="ex1" style="font-size:18px;color:#FFFFFF;"><b>Mistral Large 2 used about 281,000 cubic metres of water over its first 18 months (Mistral AI, 2025).</b></p>
     <p class="ex1">
      <pre>
 One prompt is tiny, but billions of prompts are not. Google's reported water use rose 34% in 2025 to 10.9 billion gallons, more than double its 2021 level (Google, 2026). Figure 3 shows the climb.
@@ -300,8 +320,8 @@ One prompt is tiny, but billions of prompts are not. Google's reported water use
   </p>
 
     <!-- Figure 3: column chart -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 3:</b> Google's reported water use, 2021 to 2025 (billion gallons)</p>
-    <div id="chart_div3" style="width: 90%; height: 400px; margin-left: 0px; background-color: #FFFFFF; border: 1px solid #D6E4F0;"></div>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Figure 3:</b> Google's reported water use, 2021 to 2025 (billion gallons)</p>
+    <div id="chart_div3" style="width: 90%; height: 400px; margin-left: 0px; background-color: #000000; border: 1px solid #FFFFFF;"></div>
 
     <p class="ex1">
      <pre>
@@ -318,9 +338,9 @@ Companies can mix several options (Table 3). Google, for example, says it only c
   </p>
 
     <!-- Table 3 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 3:</b> Ways companies can cut water use</p>
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Table 3:</b> Ways companies can cut water use</p>
     <div style="margin-left:0px;">
-        <table class="w3-card" style="width:90%;">
+        <table style="width:90%;">
               <tr>
                 <th>Action</th>
                 <th>Benefit</th>
@@ -358,7 +378,7 @@ Water usage effectiveness (Equation 1) is a handy metric, but must include indir
   </p>
 
     <!-- Equation 1 (MathML) -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b> Water usage effectiveness (WUE)
+    <p class="ex1" style="font-size:14px;color:#CCCCCC;"><b>Equation 1:</b> Water usage effectiveness (WUE)
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mi>WUE</mi>
@@ -408,7 +428,13 @@ Choosing companies that publish water data helps too.
 
         var options = {
           title: 'Estimated water per prompt (mL)',
-          colors: ['#4A90C2', '#59A14F', '#F28E2B', '#1F3A5F']
+          titleTextStyle: { color: '#FFFFFF' },
+          backgroundColor: '#000000',
+          legend: { textStyle: { color: '#FFFFFF' } },
+          colors: ['#FFFFFF', '#8C8C8C', '#BFBFBF', '#595959'],
+          pieSliceBorderColor: '#000000',
+          pieSliceTextStyle: { color: '#000000' },
+          slices: { 3: { textStyle: { color: '#FFFFFF' } } }
         };
 
         var chart = new google.visualization.PieChart(document.getElementById('chart_div1'));
@@ -427,7 +453,13 @@ Choosing companies that publish water data helps too.
 
         var options = {
           title: 'Mistral Large 2: share of lifecycle water use',
-          colors: ['#1F3A5F', '#4A90C2', '#F28E2B', '#59A14F']
+          titleTextStyle: { color: '#FFFFFF' },
+          backgroundColor: '#000000',
+          legend: { textStyle: { color: '#FFFFFF' } },
+          colors: ['#FFFFFF', '#BFBFBF', '#8C8C8C', '#595959'],
+          pieSliceBorderColor: '#000000',
+          pieSliceTextStyle: { color: '#000000' },
+          slices: { 3: { textStyle: { color: '#FFFFFF' } } }
         };
 
         var chart = new google.visualization.PieChart(document.getElementById('chart_div2'));
@@ -450,9 +482,11 @@ Choosing companies that publish water data helps too.
 
         var options = {
           title: 'Google reported water consumption',
-          hAxis: { title: 'Year' },
-          vAxis: { title: 'Water consumed (billion gallons)' },
-          colors: ['#4A90C2'],
+          titleTextStyle: { color: '#FFFFFF' },
+          backgroundColor: '#000000',
+          hAxis: { title: 'Year', titleTextStyle: { color: '#FFFFFF' }, textStyle: { color: '#FFFFFF' } },
+          vAxis: { title: 'Water consumed (billion gallons)', titleTextStyle: { color: '#FFFFFF' }, textStyle: { color: '#FFFFFF' }, gridlines: { color: '#333333' }, baselineColor: '#FFFFFF' },
+          colors: ['#FFFFFF'],
           legend: 'none'
         };
 
