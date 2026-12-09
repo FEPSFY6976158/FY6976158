@@ -6,7 +6,7 @@
       <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
       <h2>Student URN: 6976158</h2>
     <hr>
-    <h2 style="font-family:calibri;"><b>Conference paper: Every Prompt Has a Price: Water Use in Artificial Intelligence</b></h2>
+    <h2 style="font-family:calibri;"><b>Conference paper: Every Prompt Has a Price</b></h2>
     <hr>
 
     <!style for tables>
@@ -128,9 +128,6 @@
         There's a hidden cost as well. Power stations also use water, so the electricity behind
         every prompt carries its own water bill (Li et al., 2025).
 
-        Water gets far less attention than carbon, even though the two footprints are growing
-        together (Li et al., 2025).
-
         This article compares how much water different AI models use, explains why it matters, and
         looks at what engineers are doing about it.
       </pre>
@@ -147,159 +144,111 @@
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
      <h3 class="sec" id="Analysis and discussion">Analysis and discussion</h3>
+    <div id="Analysis_InText">
+
+    <!-- ////////////////////////// How much water per prompt ////////////////////////// -->
+    <h4>How much water does one prompt use?</h4>
     <p class="ex1">
-     <pre id="Analysis_InText">
-        HOW MUCH WATER DOES ONE PROMPT USE?
+     <pre>
+        The honest answer is that it depends on who you ask and how they count. Figure 1 and
+        Table 1 compare four published estimates.
 
-        The honest answer is that it depends on who you ask and how they count. Figure 1 compares
-        four published estimates, and Table 1 shows what each one includes.
+        Google says a median Gemini text prompt uses 0.26 mL, about five drops, and OpenAI has
+        quoted roughly 0.3 mL for ChatGPT (Google, 2025). Mistral's lifecycle study found 45 mL for
+        a 400-token response (Mistral AI, 2025), and work on GPT-3 suggested 10 to 50 mL
+        (Li et al., 2025).
 
-        Google says a median Gemini text prompt uses just 0.26 mL, about five drops, while OpenAI
-        has quoted roughly 0.3 mL for an average ChatGPT prompt (Google, 2025).
-
-        Mistral's lifecycle study found 45 mL for a 400-token response from Mistral Large 2
-        (Mistral AI, 2025). Earlier work on GPT-3 suggested 10 to 50 mL per response (Li et al.,
-        2025).
-
-        Why such a big gap? The larger figures include water used to generate electricity, while
-        Google's figure counts only cooling at the data centre (TechRadar, 2026a). So these numbers
-        are not a fair like-for-like comparison.
-
-        It also helps to remember that Google's figure is a median for text prompts. Heavier tasks,
-        such as video generation, are not included (Fast Company, 2025).
-
-        Some estimates have also been revised. Shaolei Ren, an author of the GPT-3 study, now
-        suggests that an earlier GPT-4 estimate was too high, and that about 15 mL per prompt is
-        more realistic (TechRadar, 2026b).
-
-        IS IT GETTING WORSE?
-
-        One prompt is tiny. Billions of prompts are not.
-
-        Google's reported water consumption has risen every year since 2021, reaching 10.9 billion
-        gallons in 2025, up 34% in a year (Google, 2026). Figure 2 shows the trend.
-
-        Efficiency is improving, but growth is faster. Google's data centres are becoming more
-        efficient, yet its AI infrastructure is expanding even faster (Axios, 2026).
-
-        Google reports replenishing about 78% of its 2025 freshwater consumption through water
-        projects (Google, 2026).
-
-        Looking ahead, one projection puts global AI water withdrawal at 4.2 to 6.6 billion cubic
-        metres in 2027, though only a fraction of that is evaporated (Li et al., 2025).
-
-        Mistral's lifecycle study shows where the water goes: about 91% comes from training and
-        running the model, and about 5% from making hardware (Figure 3).
-
-        WHY IS IT A PROBLEM?
-
-        Water use is not bad in itself. The problem is where and when it happens.
-
-        Around a quarter of data centres already sit in water-stressed areas (World Economic
-        Forum). Bloomberg reporting found that about two-thirds of the US data centres built since
-        2022 are in high-stress areas (IEEE Spectrum). Table 2 summarises the key figures.
-
-        Timing matters too. On hot days, when households need water most, cooling demand peaks as
-        well, and daily use can spike six to ten times above average (University of California).
-
-        Upgrading public water systems to cope with this demand could cost an estimated $10 billion
-        to $58 billion, depending on how fast data centres grow (University of California).
-
-        To keep this in proportion, data centres are still small water users overall. Direct
-        consumption is projected to reach about 1.2 billion cubic metres a year by 2030, roughly
-        0.1% of global consumption (World Economic Forum). The issue is local, not global.
-
-        WHAT CAN BE DONE?
-
-        Engineers have several options, and none is perfect.
-
-        Closed-loop liquid cooling removes heat with little or no evaporation. Using treated
-        wastewater or seawater takes pressure off drinking supplies. Google says it only considers
-        water cooling where local resources are healthy, and uses air cooling elsewhere
-        (Google, 2026b).
-
-        Cooling tower operators can also raise the cycles of concentration, which is how many times
-        water is reused before it is drained away. Raising it from 3 to 6 cuts make-up water from
-        1.5 times to 1.2 times the evaporation rate, a 20% saving.
-
-        Flexible workloads can also be shifted to cooler times of day or cooler regions, which cuts
-        both energy and water use (Li et al., 2025).
-
-        There is a catch. Water-cooled data centres use about 10% less energy than air-cooled
-        ones, so cutting water can raise electricity use and carbon (IEEE Spectrum).
-
-        The best approach weighs water, energy and carbon together. Water usage effectiveness
-        (WUE, Equation 1) is a handy starting point, as long as indirect water is counted too.
-
-        CONCLUSION
-
-        So, is AI's water use a crisis? Not globally, but locally it can be. A single prompt uses
-        very little, yet the total is rising fast and the numbers depend heavily on how they are
-        counted.
-
-        Better reporting, smarter siting and cooler designs would all help. The next step is for
-        companies to publish site-by-site direct and indirect water data, so communities can judge
-        the real impact.
-
-        For a chemical engineer, this is a familiar trade-off between heat transfer, water and
-        energy, and it is one that good design can improve.
+        Why such a gap? The larger figures include water used to generate electricity, while Google
+        counts only data-centre cooling (TechRadar, 2026). So they are not a fair like-for-like
+        comparison.
       </pre>
   </p>
 
-    <!-- ////////////////////////// Figures and tables ////////////////////////// -->
-    <h4>Figures and tables</h4>
-
     <!-- Figure 1: pie chart of AI models -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Published water use per response for four AI models (mL). GPT-3 is shown at the midpoint (30 mL) of its 10-50 mL range. Methods differ, so treat with care.</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 1:</b> Water per response for four AI models (mL); GPT-3 shown at the 30 mL midpoint of its 10-50 mL range.</p>
     <div id="chart_div1" style="width: 700px; height: 400px; margin-left: 250px;"></div>
 
     <!-- Table 1 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> Water use per response and what each figure includes</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 1:</b> What each water figure includes</p>
     <div style="margin-left:250px;">
         <table style="width:700px;">
               <tr>
                 <th>AI model</th>
                 <th>Water per response</th>
                 <th>What is counted</th>
-                <th>Source</th>
               </tr>
             <tr>
               <td>Gemini (median text prompt)</td>
               <td>0.26 mL</td>
               <td>Data-centre cooling only</td>
-              <td>Google (2025)</td>
             </tr>
             <tr>
               <td>ChatGPT (average prompt)</td>
               <td>about 0.3 mL</td>
               <td>Method not explained</td>
-              <td>OpenAI figure, quoted in Google (2025)</td>
             </tr>
             <tr>
               <td>Mistral Large 2 (400 tokens)</td>
               <td>45 mL</td>
               <td>Lifecycle, excluding user devices</td>
-              <td>Mistral AI (2025)</td>
             </tr>
             <tr>
               <td>GPT-3 (estimate)</td>
               <td>10 to 50 mL</td>
               <td>Cooling plus electricity</td>
-              <td>Li et al. (2025)</td>
             </tr>
           </table>
     </div>
 
+    <!-- ////////////////////////// Is it getting worse ////////////////////////// -->
+    <h4>Is it getting worse?</h4>
+    <p class="ex1">
+     <pre>
+        One prompt is tiny, but billions of prompts are not. Google's reported water use has risen
+        every year since 2021, reaching 10.9 billion gallons in 2025, up 34% in a year
+        (Google, 2026). Figure 2 shows the trend.
+
+        Google's data centres are becoming more efficient, yet its AI infrastructure is growing
+        even faster (Axios, 2026).
+      </pre>
+  </p>
+
     <!-- Figure 2: column chart -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 2:</b> Google's reported water consumption, 2021 to 2025 (billion gallons)</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 2:</b> Google's reported water use, 2021 to 2025 (billion gallons)</p>
     <div id="chart_div2" style="width: 700px; height: 400px; margin-left: 250px;"></div>
 
+    <p class="ex1">
+     <pre>
+        Looking ahead, one projection puts global AI water withdrawal at 4.2 to 6.6 billion cubic
+        metres in 2027, though only a fraction is evaporated (Li et al., 2025).
+
+        Where does the water go? Mistral's lifecycle study says about 91% comes from training and
+        running the model, and about 5% from making hardware (Figure 3).
+      </pre>
+  </p>
+
     <!-- Figure 3: pie chart of Mistral lifecycle -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 3:</b> Where the water goes over the lifecycle of Mistral Large 2 (% of total water consumed)</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Figure 3:</b> Where Mistral Large 2's lifecycle water goes (%)</p>
     <div id="chart_div3" style="width: 700px; height: 400px; margin-left: 250px;"></div>
 
+    <!-- ////////////////////////// Why is it a problem ////////////////////////// -->
+    <h4>Why is it a problem?</h4>
+    <p class="ex1">
+     <pre>
+        Water use is not bad in itself. The problem is where and when it happens. Around a quarter
+        of data centres already sit in water-stressed areas (World Economic Forum), and about
+        two-thirds of the US data centres built since 2022 are in high-stress areas
+        (IEEE Spectrum). Table 2 summarises the key figures.
+
+        On hot days, when households need water most, cooling demand peaks too, and daily use can
+        spike six to ten times above average (University of California). To keep this in
+        proportion, data centres are still small water users overall, at roughly 0.1% of global
+        consumption by 2030 (World Economic Forum). The issue is local, not global.
+      </pre>
+  </p>
+
     <!-- Table 2 -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 2:</b> Key figures on why AI water use matters</p>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Table 2:</b> Key figures on water stress</p>
     <div style="margin-left:250px;">
         <table style="width:700px;">
               <tr>
@@ -315,10 +264,10 @@
             <tr>
               <td>US data centres built since 2022 in high-stress areas</td>
               <td>about two-thirds</td>
-              <td>IEEE Spectrum (citing Bloomberg)</td>
+              <td>IEEE Spectrum</td>
             </tr>
             <tr>
-              <td>Peak daily cooling water demand compared with average</td>
+              <td>Peak daily water demand vs average</td>
               <td>six to ten times higher</td>
               <td>University of California</td>
             </tr>
@@ -330,8 +279,38 @@
           </table>
     </div>
 
+    <!-- ////////////////////////// What can be done ////////////////////////// -->
+    <h4>What can be done?</h4>
+    <p class="ex1">
+     <pre>
+        Engineers have several options, and none is perfect. Closed-loop liquid cooling removes
+        heat with little or no evaporation, and treated wastewater or seawater takes pressure off
+        drinking supplies.
+
+        Cooling tower operators can also raise the cycles of concentration, which is how many times
+        water is reused before it is drained away. Raising it from 3 to 6 cuts make-up water from
+        1.5 times to 1.2 times the evaporation rate, a 20% saving. Image 2 shows the towers that
+        do this evaporating.
+      </pre>
+  </p>
+
+    <!-- Image 2 -->
+    <div style="margin-left:250px;">
+      <img src="coolingtower.jpg" alt="Evaporative cooling towers releasing water vapour" width="500">
+    </div>
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 2:</b> Evaporative cooling towers reject heat by evaporating water.</p>
+
+    <p class="ex1">
+     <pre>
+        There is a catch. Water-cooled data centres use about 10% less energy than air-cooled
+        ones, so cutting water can raise electricity use and carbon (IEEE Spectrum). The best
+        approach weighs water, energy and carbon together, and water usage effectiveness
+        (WUE, Equation 1) is a handy starting point.
+      </pre>
+  </p>
+
     <!-- Equation 1 (MathML) -->
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b> Water usage effectiveness
+    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Equation 1:</b>
       <math xmlns="http://www.w3.org/1998/Math/MathML">
         <mrow>
           <mi>WUE</mi>
@@ -344,11 +323,21 @@
       </math>
     </p>
 
-    <!-- Image 2 -->
-    <div style="margin-left:250px;">
-      <img src="coolingtower.jpg" alt="Evaporative cooling towers releasing water vapour" width="500">
+    <!-- ////////////////////////// Conclusion ////////////////////////// -->
+    <h4>Conclusion</h4>
+    <p class="ex1">
+     <pre>
+        So, is AI's water use a crisis? Not globally, but locally it can be. A single prompt uses
+        very little, yet the total is rising fast and the numbers depend on how they are counted.
+
+        Better reporting, smarter siting and cooler designs would all help. Companies should
+        publish site-by-site direct and indirect water data, so communities can judge the real
+        impact. For a chemical engineer, it is a familiar trade-off between heat transfer, water
+        and energy that good design can improve.
+      </pre>
+  </p>
+
     </div>
-    <p class="ex1" style="font-size:14px;color:#1F3A5F;"><b>Image 2:</b> Evaporative cooling towers reject heat by evaporating water.</p>
 
     <!-- ////////////////////////////// Charts script ////////////////////////////// -->
     <script type="text/javascript">
@@ -439,17 +428,11 @@
         Axios (2026), Google's AI boom sends emissions, power use soaring.
         <a href="https://axios.com/2026/06/30/google-ai-boom-emissions-power-use">https://axios.com/2026/06/30/google-ai-boom-emissions-power-use</a>
 
-        Fast Company (2025), Google did the math on AI's energy footprint.
-        <a href="https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint">https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint</a>
-
         Google (2025), Measuring the environmental impact of delivering AI at Google Scale. arXiv:2508.15734.
         <a href="https://arxiv.org/abs/2508.15734">https://arxiv.org/abs/2508.15734</a>
 
         Google (2026), 2026 Environmental Report.
         <a href="https://sustainability.google/google-2026-environmental-report/">https://sustainability.google/google-2026-environmental-report/</a>
-
-        Google (2026b), Google's water stewardship commitments for local communities.
-        <a href="https://blog.google/company-news/outreach-and-initiatives/sustainability/new-water-stewardship-commitments/">https://blog.google/company-news/outreach-and-initiatives/sustainability/new-water-stewardship-commitments/</a>
 
         IEEE Spectrum, How much water does AI use?
         <a href="https://spectrum.ieee.org/ai-water-usage-2673937827">https://spectrum.ieee.org/ai-water-usage-2673937827</a>
@@ -461,12 +444,9 @@
         Mistral AI (2025), Our contribution to a global environmental standard for AI.
         <a href="https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/">https://mistral.ai/it/news/our-contribution-to-a-global-environmental-standard-for-ai/</a>
 
-        TechRadar (2026a), Today I learned a single Google Gemini query uses about five drops of
+        TechRadar (2026), Today I learned a single Google Gemini query uses about five drops of
         water, but that's not the whole truth.
         <a href="https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth">https://www.techradar.com/pro/today-i-learned-a-single-google-gemini-query-uses-about-five-drops-of-water-but-thats-not-the-whole-truth</a>
-
-        TechRadar (2026b), Data centers, water myths, and what the numbers really say.
-        <a href="https://www.techradar.com/pro/data-centers-water-myths-and-what-the-numbers-really-say">https://www.techradar.com/pro/data-centers-water-myths-and-what-the-numbers-really-say</a>
 
         University of California, Data center water spikes could cost billions.
         <a href="https://www.universityofcalifornia.edu/index%2Ephp/news/data-center-water-spikes-could-cost-billions">https://www.universityofcalifornia.edu/index%2Ephp/news/data-center-water-spikes-could-cost-billions</a>
@@ -512,7 +492,7 @@
     <!-- ////////////////////////////// Presentation video ////////////////////////////// -->
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <hr>
-    <h3 class="sec">Conference Presentation: Thirsty Algorithms</h3>
+    <h3 class="sec">Conference Presentation: Every Prompt Has a Price</h3>
     <video src="ENG0018_Presentation.mp4" width="800" height="450" controls>
     </video>
 
