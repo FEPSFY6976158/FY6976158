@@ -6,13 +6,13 @@
       <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
       <h2>Student URN: 6976158</h2>
     <hr>
-    <h2 style="font-family:calibri;background-color:#000000;color:#FFFFFF;padding:20px;margin-right:50px;"><b>Conference paper: Every Prompt Has a Price: Can the AI Revolution Be Sustainable?</b></h2>
+    <h2 style="font-family:'Poppins', calibri, arial, sans-serif;background-color:#000000;color:#FFFFFF;padding:20px;margin-right:50px;"><b>Conference paper: Every Prompt Has a Price: Can the AI Revolution Be Sustainable?</b></h2>
     <hr>
 
     <!style for tables>
      <style>
           table {
-            font-family:calibri, arial, sans-serif;
+            font-family:'Poppins', calibri, arial, sans-serif;
             border-collapse: collapse;
             width: 30%;
             background-color: #FFFFFF;
@@ -43,7 +43,7 @@
   }
 
   pre {
-    font-family: calibri, arial, sans-serif;
+    font-family: 'Poppins', calibri, arial, sans-serif;
     font-weight: 300;
     font-size: 16px;
     line-height: 1.7;
@@ -88,8 +88,25 @@
   }
   </style>
 
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <!-- Main font: Poppins Light. This must stay below w3.css, which otherwise sets <pre> text to a code font -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,600;1,300&display=swap">
+  <style>
+  html, body, pre, table, button, h1, h2, h3, h4 {
+    font-family: 'Poppins', calibri, arial, sans-serif;
+  }
+  body, pre, table, button {
+    font-weight: 300;
+  }
+  b, th {
+    font-weight: 600;
+  }
+  pre {
+    font-size: 16px;
+  }
+  </style>
   <style>
   .mySlides {display:none;}
   </style>
@@ -118,7 +135,7 @@
     </table>
   </head>
 
-  <body style="background-color:#FFFFFF;color:#000000;margin-left:50px;font-family:calibri, arial, sans-serif;">
+  <body style="background-color:#FFFFFF;color:#000000;margin-left:50px;font-family:'Poppins', calibri, arial, sans-serif;">
 
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- ////////////////////////////////// Abstract //////////////////////////////////// -->
@@ -297,61 +314,9 @@ One prompt is tiny, but billions of prompts are not. Google's reported water use
       google.charts.load('current', { 'packages': ['corechart'] });
       google.charts.setOnLoadCallback(drawCharts);
 
-      // Callback function to draw all three charts
+      // Callback function to draw the chart
       function drawCharts() {
-        drawPie1();
-        drawPie2();
         drawColumn();
-      }
-
-      // Figure 1: pie chart of estimated water per prompt for different AI tools
-      function drawPie1() {
-        var data = google.visualization.arrayToDataTable([
-          ['AI tool', 'Estimated water per prompt (mL)'],
-          ['ChatGPT', 10],
-          ['Google Gemini', 1.5],
-          ['Claude', 10],
-          ['DeepSeek', 35]
-        ]);
-
-        var options = {
-          title: 'Estimated water per prompt (mL)',
-          titleTextStyle: { color: '#000000' },
-          backgroundColor: '#FFFFFF',
-          legend: { textStyle: { color: '#000000' } },
-          colors: ['#000000', '#BFBFBF', '#7F7F7F', '#404040'],
-          pieSliceBorderColor: '#FFFFFF',
-          pieSliceTextStyle: { color: '#FFFFFF' },
-          slices: { 1: { textStyle: { color: '#000000' } } }
-        };
-
-        var chart = new google.visualization.PieChart(document.getElementById('chart_div1'));
-        chart.draw(data, options);
-      }
-
-      // Figure 2: pie chart of Mistral Large 2 lifecycle water
-      function drawPie2() {
-        var data = google.visualization.arrayToDataTable([
-          ['Stage', 'Share of water (%)'],
-          ['Training and running the model', 91],
-          ['Making hardware', 5],
-          ['End-user devices', 2],
-          ['Other stages (each under 1%)', 2]
-        ]);
-
-        var options = {
-          title: 'Mistral Large 2: share of lifecycle water use',
-          titleTextStyle: { color: '#000000' },
-          backgroundColor: '#FFFFFF',
-          legend: { textStyle: { color: '#000000' } },
-          colors: ['#000000', '#7F7F7F', '#BFBFBF', '#E0E0E0'],
-          pieSliceBorderColor: '#FFFFFF',
-          pieSliceTextStyle: { color: '#FFFFFF' },
-          slices: { 2: { textStyle: { color: '#000000' } }, 3: { textStyle: { color: '#000000' } } }
-        };
-
-        var chart = new google.visualization.PieChart(document.getElementById('chart_div2'));
-        chart.draw(data, options);
       }
 
       // Figure 3: column chart of Google water consumption
@@ -389,32 +354,14 @@ One prompt is tiny, but billions of prompts are not. Google's reported water use
     <hr>
      <h3 class="sec" id="References">References</h3>
     <p class="ex1">
-      <pre style="font-family:calibri, arial, sans-serif;font-weight:normal;font-size:16px;line-height:1.4;">
-AIWaterUse (2026), How much water does your AI use? (independent estimates for ChatGPT, Claude, Gemini and DeepSeek).
-<a href="https://aiwateruse.org/">https://aiwateruse.org/</a>
+      <pre>
+Ingram, C. (2026) <i>How much water does AI use?</i> Greenpixie. Available at: <a href="https://greenpixie.com/ai-water-usage">https://greenpixie.com/ai-water-usage</a> (Accessed: 10 December 2026).
 
-EcoEnergyCalc (2026), How much water does AI use per prompt and per day? ChatGPT vs Gemini.
-<a href="https://ecoenergycalc.com/tools/ai-water-footprint-calculator.html">https://ecoenergycalc.com/tools/ai-water-footprint-calculator.html</a>
+Kenny, R., Lunj, A. and Kis, A. (2025) 'AI's thirst for water', <i>Sustainable ICT Blog</i>, 17 September. Available at: <a href="https://sustainableict.blog.gov.uk/2025/09/17/ais-thirst-for-water/">https://sustainableict.blog.gov.uk/2025/09/17/ais-thirst-for-water/</a> (Accessed: 10 December 2026).
 
-Fast Company (2025), Google did the math on AI's energy footprint.
-<a href="https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint">https://www.fastcompany.com/91389228/google-did-the-math-on-ais-energy-footprint</a>
+Shahzad, M.W. (2025) 'AI is gobbling up water it cannot replace – I'm working on a solution', <i>The Conversation</i>. Available at: <a href="https://theconversation.com/ai-is-gobbling-up-water-it-cannot-replace-im-working-on-a-solution-258518">https://theconversation.com/ai-is-gobbling-up-water-it-cannot-replace-im-working-on-a-solution-258518</a> (Accessed: 10 December 2026).
 
-Google (2025), Measuring the environmental impact of delivering AI at Google Scale. arXiv:2508.15734.
-<a href="https://arxiv.org/abs/2508.15734">https://arxiv.org/abs/2508.15734</a>
-
-Google (2026), 2026 Environmental Report.
-<a href="https://sustainability.google/google-2026-environmental-report/">https://sustainability.google/google-2026-environmental-report/</a>
-
-
-
-
-Data for Figure 3 (Google water consumption, 2021 to 2024):
-TechTarget, How to manage data center water usage sustainably (2021 figure).
-<a href="https://www.techtarget.com/searchDataCenter/tip/How-to-manage-data-center-water-usage-sustainably">https://www.techtarget.com/searchDataCenter/tip/How-to-manage-data-center-water-usage-sustainably</a>
-Yahoo News, Google is using a flabbergasting amount of water on AI (2022 figure).
-<a href="https://news.yahoo.com/google-using-flabbergasting-amount-water-173612366.html">https://news.yahoo.com/google-using-flabbergasting-amount-water-173612366.html</a>
-WHYY, Delaware data center proposal continues to face public opposition (2023 and 2024 figures).
-<a href="https://whyy.org/articles/delaware-city-data-center">https://whyy.org/articles/delaware-city-data-center</a>
+United Nations Regional Information Centre (2026) <i>UN Scientists: AI Is Threatening Natural Resources for Billions</i>. Available at: <a href="https://unric.org/en/ais-environmental-costs-threaten-water-land-and-climate/">https://unric.org/en/ais-environmental-costs-threaten-water-land-and-climate/</a> (Accessed: 10 December 2026).
       </pre>
   </p>
 
