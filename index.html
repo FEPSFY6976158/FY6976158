@@ -2,6 +2,10 @@
 
 
   <head>
+    <!-- Poppins Light font (loaded first, before the banner) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
     <img src="WebBanner2026.png" alt="Banner" width="1200" height="300">
       <h1><b>ENG0018 Computer Laboratory 2026/27</b></h1>
       <h2>Student URN: 6976158</h2>
@@ -38,12 +42,21 @@
     </style>
 
     <style>
+  /* Poppins Light from your own GitHub folder (upload Poppins-Light.ttf next to index.html) */
+  @font-face {
+    font-family: 'PoppinsLight';
+    src: local('Poppins Light'), local('Poppins-Light'), url('Poppins-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+  }
+
   p.ex1 {
     margin-left:0px;
   }
 
   pre {
-    font-family: 'Poppins', calibri, arial, sans-serif;
+    font-family: 'PoppinsLight', 'Poppins', sans-serif;
     font-weight: 300;
     font-size: 16px;
     line-height: 1.7;
@@ -90,7 +103,6 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300&display=swap" rel="stylesheet">
   <style>
   .mySlides {display:none;}
   </style>
@@ -157,7 +169,6 @@ Collectively, this raises concerns about long-term water scarcity, environmental
 
     <!-- ////////////////////////// 1. Why does AI require water? ////////////////////////// -->
     <h4>Why does AI require water?</h4>
-    <p class="ex1" style="font-size:18px;color:#000000;"><b>Gemini's median prompt: about five drops of water.</b></p>
     <p class="ex1">
      <pre>
 It depends on who you ask and how they count. Among these tools, only Google and OpenAI publish their own figures: 0.26 mL for a median Gemini prompt and roughly 0.3 mL for ChatGPT (Google, 2025). Google's figure counts only data-centre cooling.
@@ -165,10 +176,6 @@ It depends on who you ask and how they count. Among these tools, only Google and
 
       </pre>
   </p>
-
-    <!-- Figure 1: pie chart of AI tools -->
-    <p class="ex1" style="font-size:14px;color:#404040;"><b>Figure 1:</b> Estimated water per prompt for four AI tools (mL), including electricity. The other five tools have no published figure.</p>
-    <div id="chart_div1" style="width: 90%; height: 400px; margin-left: 0px; background-color: #FFFFFF; border: 1px solid #000000;"></div>
 
     <!-- Table 1 -->
     <p class="ex1" style="font-size:14px;color:#404040;"><b>Table 1:</b> Water per prompt for nine AI tools. Estimates are for ChatGPT (standard), Gemini Flash, Claude Opus and DeepSeek-R1.</p>
@@ -280,13 +287,14 @@ Even so, direct data-centre use is projected at roughly 0.1% of global consumpti
 
     <!-- ////////////////////////// 4. Can AI help solve the water problem it creates? ////////////////////////// -->
     <h4>Can AI help solve the water problem it creates?</h4>
-    <p class="ex1" style="font-size:18px;color:#000000;"><b>Mistral Large 2 used about 281,000 cubic metres of water over its first 18 months (Mistral AI, 2025).</b></p>
     <p class="ex1">
      <pre>
 One prompt is tiny, but billions of prompts are not. Google's reported water use rose 34% in 2025 to 10.9 billion gallons, more than double its 2021 level (Google, 2026). Figure 3 shows the climb.
       </pre>
   </p>
-   
+
+    </div>
+
     <!-- ////////////////////////////// Charts script ////////////////////////////// -->
     <script type="text/javascript">
       // Load the corechart package and set a callback function
