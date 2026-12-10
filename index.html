@@ -287,45 +287,6 @@ Therefore, these savings risk being swallowed up by rising demand (United Nation
 
     </div>
 
-    <!-- ////////////////////////////// Charts script ////////////////////////////// -->
-    <script type="text/javascript">
-      // Load the corechart package and set a callback function
-      google.charts.load('current', { 'packages': ['corechart'] });
-      google.charts.setOnLoadCallback(drawCharts);
-
-      // Callback function to draw the chart
-      function drawCharts() {
-        drawColumn();
-      }
-
-      // Figure 3: column chart of Google water consumption
-      function drawColumn() {
-        var data = new google.visualization.DataTable();
-        data.addColumn('string', 'Year');
-        data.addColumn('number', 'Water consumed (billion gallons)');
-
-        data.addRows([
-          ['2021', 4.3],
-          ['2022', 5.6],
-          ['2023', 6.1],
-          ['2024', 8.1],
-          ['2025', 10.9]
-        ]);
-
-        var options = {
-          title: 'Google reported water consumption',
-          titleTextStyle: { color: '#000000' },
-          backgroundColor: '#FFFFFF',
-          hAxis: { title: 'Year', titleTextStyle: { color: '#000000' }, textStyle: { color: '#000000' } },
-          vAxis: { title: 'Water consumed (billion gallons)', titleTextStyle: { color: '#000000' }, textStyle: { color: '#000000' }, gridlines: { color: '#DDDDDD' }, baselineColor: '#000000' },
-          colors: ['#000000'],
-          legend: 'none'
-        };
-
-        var chart = new google.visualization.ColumnChart(document.getElementById('chart_div3'));
-        chart.draw(data, options);
-      }
-    </script>
 
     <!-- //////////////////////////////////////////////////////////////////////////////// -->
     <!-- ////////////////////////////////// References ////////////////////////////////// -->
